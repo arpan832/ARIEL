@@ -4,34 +4,202 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARIEL</title>
+    <meta name="theme-color" content="#070b18">
+    <title>ARIEL &mdash; New Tab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="syle.css">
 </head>
 
 <body>
-    <div class="container">
+    <div class="space-backdrop" id="space-backdrop" aria-hidden="true"></div>
+    <div class="star-field" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
 
-        <h1 id="greet">Good Morning</h1>
-        <h1 id="clock">00:00:00</h1>
+    <div class="page-shell">
+        <header class="topbar">
+            <button class="brand brand-button" id="settings-trigger" type="button" aria-label="Open ARIEL settings" aria-controls="settings-drawer" aria-expanded="false">
+                <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="brand-word">ARIEL</span>
+                <span class="brand-divider"></span>
+                <span class="brand-type">NEW TAB</span>
+            </button>
+            <div class="topbar-meta">
+                <span class="live-dot"></span>
+                <span>DEEP SPACE ONLINE</span>
+                <button class="icon-button" id="refresh-wallpaper" type="button" aria-label="Refresh space background" title="Refresh space background">&#8635;</button>
+            </div>
+        </header>
 
-        <form id="search-form" action="https://google.com/search?q=" method="get">
-            <input type="text" name="q" placeholder="search something ..... " autocomplete="off">
-        </form>
-        <div class="app-container" id="app-grid">
-            
-            <!----- this section waits -->
-             <div class="app-card">
-                   <img src="" alt="photo" class="photo">
-                   <span class="app-name">Loading..</span>
-            
-             </div>
-        </div>
-        
+        <main class="dashboard">
+            <div class="dashboard-stage">
+                <aside class="bookmark-rail panel" aria-label="Bookmarks">
+                    <div class="rail-heading">
+                        <span class="rail-orbit" aria-hidden="true"><i></i><i></i></span>
+                        <span class="rail-title">BOOKMARKS</span>
+                    </div>
+                    <button class="add-button rail-add" id="add-bookmark" type="button" aria-label="Add bookmark" title="Add bookmark">
+                        <span aria-hidden="true">+</span><span class="add-label">Add</span>
+                    </button>
+                    <form id="bookmark-form" class="bookmark-form" hidden>
+                        <p class="form-label">NEW DESTINATION</p>
+                        <input id="bookmark-name" type="text" placeholder="Name" maxlength="28" required>
+                        <input id="bookmark-url" type="url" placeholder="https://example.com" required>
+                        <div class="bookmark-form-actions">
+                            <button type="submit">Save</button>
+                            <button id="cancel-bookmark" class="cancel-button" type="button">Cancel</button>
+                        </div>
+                    </form>
+                    <div class="bookmark-grid" id="bookmark-grid"></div>
+                </aside>
+
+                <div class="dashboard-center">
+                    <section class="hero-grid">
+                        <div class="welcome-block">
+                            <p class="eyebrow"><span class="eyebrow-line"></span><span id="today-label">LOCAL TIME / EARTH</span></p>
+                            <h1 id="greet">Good morning<span class="accent-dot">.</span></h1>
+                            <div class="time-row">
+                                <span id="clock">00:00</span>
+                                <span class="time-zone">LOCAL ORBIT</span>
+                            </div>
+                            <p class="welcome-copy">A quiet place to think, explore,<br>and find your next destination.</p>
+                        </div>
+
+                        <form id="search-form" class="search-console" action="https://www.google.com/search" method="get">
+                            <div class="search-topline">
+                                <span class="console-label">SEARCH THE UNIVERSE</span>
+                                <span class="console-shortcut">ENTER <kbd>&crarr;</kbd></span>
+                            </div>
+                            <div class="search-field-wrap">
+                                <span class="search-icon" aria-hidden="true">&#8981;</span>
+                                <input id="search-input" type="search" name="q" placeholder="What are you looking for?" autocomplete="off" spellcheck="false" autofocus>
+                                <button class="search-submit" type="submit" aria-label="Search">&#8599;</button>
+                            </div>
+                            <div class="search-footline"><span>POWERED BY GOOGLE</span><span>CTRL + K TO FOCUS</span></div>
+                        </form>
+                    </section>
+
+                    <section class="panel launchpad-panel">
+                        <div class="panel-heading compact-heading">
+                            <div>
+                                <p class="eyebrow">QUICK ACCESS</p>
+                                <h2>Launchpad</h2>
+                            </div>
+                            <span class="panel-count">03 ACTIVE</span>
+                        </div>
+                        <div class="app-container" id="app-grid" aria-label="Quick access apps">
+                            <div class="loading-state">Mapping your launchpad&hellip;</div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="side-stack">
+                    <aside class="widget-screen panel" aria-label="NASA astronomy picture of the day">
+                        <div class="widget-image-wrap">
+                            <img id="widget-image" src="nasa1.jpg" alt="Astronomy picture of the day">
+                            <div class="image-shade"></div>
+                            <span class="image-badge"><span class="live-dot"></span> NASA / APOD</span>
+                        </div>
+                        <div class="widget-copy">
+                            <p class="eyebrow">TODAY IN THE COSMOS</p>
+                            <h2 class="widget-caption">Loading transmission&hellip;</h2>
+                            <div class="widget-rule"></div>
+                            <p class="widget-note">A new perspective, delivered daily.</p>
+                        </div>
+                    </aside>
+
+                    <section class="time-stats panel" aria-labelledby="time-stats-title">
+                        <div class="time-stats-heading">
+                            <div>
+                                <p class="eyebrow">ACTIVE WEB TIME</p>
+                                <h2 id="time-stats-title">Today's orbit</h2>
+                            </div>
+                            <button class="clear-stats" id="clear-time-stats" type="button">Clear</button>
+                        </div>
+                        <div class="time-total" id="time-total">0m</div>
+                        <div class="time-sites" id="time-sites" aria-live="polite">
+                            <span class="time-empty">No tracked sites yet.</span>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <span>ARIEL / EXPLORATION INTERFACE</span>
+            <span class="footer-center">&#10022;</span>
+            <span>BACKGROUND BY NASA APOD</span>
+        </footer>
     </div>
-    <div class="widget-screen">
-              <img id="widget-image" src="nasa1.jpg" alt="images" >
-              <p class="widget-caption">caption guru</p>
+
+    <div class="settings-scrim" id="settings-scrim" aria-hidden="true"></div>
+    <aside class="settings-drawer" id="settings-drawer" aria-label="ARIEL settings" aria-hidden="true">
+        <div class="settings-header">
+            <div>
+                <p class="eyebrow">SYSTEM CONFIGURATION</p>
+                <h2>ARIEL settings</h2>
+            </div>
+            <button class="settings-close" id="settings-close" type="button" aria-label="Close settings">&times;</button>
         </div>
+
+        <section class="settings-section" aria-labelledby="background-settings-title">
+            <p class="settings-kicker" id="background-settings-title">BACKGROUND SOURCE</p>
+            <p class="settings-description">Choose a local image or use an image address from the web. Your choice stays on this device.</p>
+
+            <label class="settings-file-picker" for="background-file">
+                <span class="settings-file-icon" aria-hidden="true">+</span>
+                <span><strong>Choose local image</strong><small>JPG, PNG, WEBP, or GIF</small></span>
+                <input id="background-file" type="file" accept="image/*">
+            </label>
+
+            <div class="settings-divider"><span>OR</span></div>
+
+            <form class="background-url-form" id="background-url-form">
+                <label class="settings-kicker" for="background-url">IMAGE ADDRESS</label>
+                <div class="settings-url-row">
+                    <input id="background-url" type="url" placeholder="https://example.com/image.jpg" autocomplete="off">
+                    <button type="submit">Apply</button>
+                </div>
+            </form>
+
+            <div class="background-library-section">
+                <p class="settings-kicker">IMAGE LIBRARY</p>
+                <div class="background-library" id="background-library" aria-live="polite">
+                    <span class="library-empty">No saved web images yet.</span>
+                </div>
+            </div>
+
+            <button class="restore-background" id="restore-background" type="button">Restore NASA background</button>
+            <p class="settings-status" id="background-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="settings-section appearance-section" aria-labelledby="appearance-settings-title">
+            <p class="settings-kicker" id="appearance-settings-title">APPEARANCE</p>
+            <div class="theme-mode-group" role="group" aria-label="Color mode">
+                <button class="theme-mode-button" data-theme-mode="dark" type="button">Dark</button>
+                <button class="theme-mode-button" data-theme-mode="light" type="button">Light</button>
+            </div>
+
+            <p class="settings-kicker palette-label">COLOR PALETTE</p>
+            <div class="palette-grid" role="group" aria-label="Color palettes">
+                <button class="palette-swatch palette-nebula" data-palette="nebula" type="button" aria-label="Nebula palette" title="Nebula"></button>
+                <button class="palette-swatch palette-aurora" data-palette="aurora" type="button" aria-label="Aurora palette" title="Aurora"></button>
+                <button class="palette-swatch palette-solar" data-palette="solar" type="button" aria-label="Solar palette" title="Solar"></button>
+                <button class="palette-swatch palette-lunar" data-palette="lunar" type="button" aria-label="Lunar palette" title="Lunar"></button>
+            </div>
+
+            <label class="box-color-picker" for="box-color">
+                <span><strong>Box color</strong><small>Changes panels and cards</small></span>
+                <input id="box-color" type="color" value="#161d3d">
+            </label>
+            <label class="auto-palette-toggle" for="auto-palette">
+                <input id="auto-palette" type="checkbox" checked>
+                <span><strong>Match background automatically</strong><small>Adapt the UI colors to the current image</small></span>
+            </label>
+        </section>
+    </aside>
+
     <script src="app.js" defer></script>
 </body>
 

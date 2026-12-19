@@ -6,5 +6,23 @@
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
-  "permissions": []
+  "permissions": [
+    "tabs",
+    "storage",
+    "idle",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "tracker.js"
+  },
+  "host_permissions": [
+    "https://api.nasa.gov/*",
+    "https://images-assets.nasa.gov/*",
+    "https://fonts.googleapis.com/*",
+    "https://fonts.gstatic.com/*",
+    "https://www.google.com/*",
+    "https://github.githubassets.com/*",
+    "https://www.youtube.com/*",
+    "https://assets.vercel.com/*"
+  ]
 }
